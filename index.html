@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Exams Checker Ghana</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>Exams Checker Ghana</h1>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#buy">Buy Checker</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+
+
+
+
+<section id="home" class="hero">
+
+<h2>
+Get Your Examination Checker PIN Instantly
+</h2>
+
+
+<p>
+Buy genuine examination checkers and receive your PIN after successful payment.
+</p>
+
+
+<button onclick="goBuy()">
+Buy Checker Now
+</button>
+
+
+</section>
+
+
+
+
+
+
+<section class="features">
+
+<h2>Why Choose Us</h2>
+
+
+<div class="cards">
+
+
+<div>
+<h3>Genuine PINs</h3>
+<p>Trusted examination checkers.</p>
+</div>
+
+
+<div>
+<h3>Fast Delivery</h3>
+<p>Receive your PIN quickly.</p>
+</div>
+
+
+<div>
+<h3>Secure Payment</h3>
+<p>Safe payment process.</p>
+</div>
+
+
+<div>
+<h3>Support</h3>
+<p>Customer assistance.</p>
+</div>
+
+
+</div>
+
+</section>
+
+
+
+
+
+
+
+
+<section id="buy" class="buy">
+
+
+<h2>
+Buy Checker
+</h2>
+
+
+
+<input id="customerName" placeholder="Full Name">
+
+
+<input id="customerPhone" placeholder="Phone Number">
+
+
+
+<select id="examType">
+
+<option value="WASSCE">
+WASSCE Checker
+</option>
+
+
+<option value="BECE">
+BECE Checker
+</option>
+
+
+</select>
+
+
+
+
+<select id="quantity" onchange="calculateTotal()">
+
+<option value="1">
+1 Checker
+</option>
+
+
+<option value="2">
+2 Checkers
+</option>
+
+
+<option value="3">
+3 Checkers
+</option>
+
+
+</select>
+
+
+
+
+<h3>
+Total: GH₵ <span id="total">25</span>
+</h3>
+
+
+
+
+<button onclick="createOrder()">
+Proceed To Payment
+</button>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- PAYMENT HIDDEN UNTIL ORDER -->
+
+<section id="payment" class="payment" style="display:none;">
+
+
+<h2>
+Complete Payment
+</h2>
+
+
+
+<p>
+Choose your payment method
+</p>
+
+
+
+<button onclick="makePayment('MTN Mobile Money')">
+MTN Mobile Money
+</button>
+
+
+
+<button onclick="makePayment('Telecel Cash')">
+Telecel Cash
+</button>
+
+
+
+<button onclick="makePayment('Bank Card')">
+Bank Card
+</button>
+
+
+
+<p id="paymentResult"></p>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- RESULT HIDDEN UNTIL PAYMENT SUCCESS -->
+
+<section id="result" class="success" style="display:none;">
+
+
+<h2>
+Payment Successful
+</h2>
+
+
+<p>
+Your Checker PIN:
+</p>
+
+
+<h3 id="displayPin">
+----
+</h3>
+
+
+<p id="displaySerial">
+Serial Number:
+</p>
+
+
+
+<button onclick="downloadReceipt()">
+Download Receipt
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ADMIN HIDDEN -->
+
+<section id="admin" class="admin" style="display:none;">
+
+
+
+<h2>
+Admin Dashboard
+</h2>
+
+
+
+
+<div id="loginBox" class="box">
+
+
+<h3>
+Admin Login
+</h3>
+
+
+<input id="username" placeholder="Username">
+
+
+<input id="password" type="password" placeholder="Password">
+
+
+<button onclick="loginAdmin()">
+Login
+</button>
+
+
+
+<p id="loginMessage"></p>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="dashboard" class="box" style="display:none;">
+
+
+<h3>
+Add Checker PIN
+</h3>
+
+
+<input id="newPin" placeholder="PIN">
+
+
+<input id="newSerial" placeholder="Serial Number">
+
+
+<button onclick="addChecker()">
+Add PIN
+</button>
+
+
+
+
+<h3>
+Stock Information
+</h3>
+
+
+<p>
+Available:
+<span id="available">0</span>
+</p>
+
+
+
+<p>
+Sold:
+<span id="sold">0</span>
+</p>
+
+
+
+<h3>
+Orders
+</h3>
+
+
+<div id="orders">
+No orders yet
+</div>
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+<section class="whatsapp">
+
+
+<h2>
+Need Help?
+</h2>
+
+
+
+<a href="https://wa.me/233592513407" target="_blank">
+
+<button>
+Chat on WhatsApp
+</button>
+
+</a>
+
+
+</section>
+
+
+
+
+
+
+
+
+<footer id="contact">
+
+
+<h2>
+Exams Checker Ghana
+</h2>
+
+
+<p>
+WhatsApp: 0592513407
+</p>
+
+
+<p>
+Phone: 0592513407
+</p>
+
+
+<p>
+Email: Haganmcclean134@gmail.com
+</p>
+
+
+<p>
+© 2026 Exams Checker Ghana
+</p>
+
+
+<button onclick="openAdmin()">
+Admin
+</button>
+
+
+</footer>
+
+
+
+
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+
+</html>
